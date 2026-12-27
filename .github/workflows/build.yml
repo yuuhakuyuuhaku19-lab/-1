@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: unzip -o SlotSpinner.zip
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.7'
+          cache-provider: basic
+      - run: gradle assembleDebug
+        working-directory: SlotSpinner
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SlotSpinner-apk
+          path: SlotSpinner/app/build/outputs/apk/debug/app-debug.apk
